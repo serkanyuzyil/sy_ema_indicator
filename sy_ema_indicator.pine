@@ -1,0 +1,79 @@
+//@version=6
+
+indicator(title='SY EMA ', shorttitle='SY EMA', overlay=true, timeframe="", timeframe_gaps=true)
+
+var section0 = "EMA 5"
+var section1 = "EMA 8"
+var section2 = "EMA 13"
+var section3 = "EMA 21"
+var section4 = "EMA 34"
+var section5 = "EMA 55"
+var section6 = "EMA 100"
+var section7 = "EMA 200"
+var section8 = "EMA 377"
+var section9 = "EMA 500"
+
+len0 = input(title='Period', defval=5, group=section0)
+tf0 = input.timeframe(title='Time Zone', defval='', group=section0)
+
+len1 = input(title='Period', defval=8, group=section1)
+tf1 = input.timeframe(title='Time Zone', defval='', group=section1)
+
+len2 = input(title='Period', defval=13, group=section2)
+tf2 = input.timeframe(title='Time Zone', defval='', group=section2)
+
+len3 = input(title='Period', defval=21, group=section3)
+tf3 = input.timeframe(title='Time Zone', defval='', group=section3)
+
+len4 = input(title='Period', defval=34, group=section4)
+tf4 = input.timeframe(title='Time Zone', defval='', group=section4)
+
+len5 = input(title='Period', defval=55, group=section5)
+tf5 = input.timeframe(title='Time Zone', defval='', group=section5)
+
+len6 = input(title='Period', defval=100, group=section6)
+tf6 = input.timeframe(title='Time Zone', defval='', group=section6)
+
+len7 = input(title='Period', defval=200, group=section7)
+tf7 = input.timeframe(title='Time Zone', defval='', group=section7)
+
+len8 = input(title='Period', defval=377, group=section8)
+tf8 = input.timeframe(title='Time Zone', defval='', group=section8)
+
+len9 = input(title='Period', defval=500, group=section9)
+tf9 = input.timeframe(title='Time Zone', defval='', group=section9)
+
+color0 = #089981
+color1 = #1157ee
+color2 = #ff3c00
+color3 = color.rgb(102, 255, 0)
+color4 = color.rgb(73, 116, 255)
+color5 = color.rgb(225, 0, 255)
+color6 = #240579
+color7 = color.rgb(255, 127, 0)
+color8 = color.rgb(0, 0, 0)
+color9 = #089981
+
+src = input(title='Source', defval=close)
+
+ema0 = request.security(syminfo.tickerid, tf0, ta.ema(src, len0))
+ema1 = request.security(syminfo.tickerid, tf1, ta.ema(src, len1))
+ema2 = request.security(syminfo.tickerid, tf2, ta.ema(src, len2))
+ema3 = request.security(syminfo.tickerid, tf3, ta.ema(src, len3))
+ema4 = request.security(syminfo.tickerid, tf4, ta.ema(src, len4))
+ema5 = request.security(syminfo.tickerid, tf5, ta.ema(src, len5))
+ema6 = request.security(syminfo.tickerid, tf6, ta.ema(src, len6))
+ema7 = request.security(syminfo.tickerid, tf7, ta.ema(src, len7))
+ema8 = request.security(syminfo.tickerid, tf8, ta.ema(src, len8))
+ema9 = request.security(syminfo.tickerid, tf9, ta.ema(src, len9))
+
+plot(ema0, color=color.new(color0, 0), linewidth = 1, title = "EMA 5")
+plot(ema1, color=color.new(color1, 0), linewidth = 1, title = "EMA 8")
+plot(ema2, color=color.new(color2, 0), linewidth = 1, title = "EMA 13")
+plot(ema3, color=color.new(color3, 0), linewidth = 2, title = "EMA 21")
+plot(ema4, color=color.new(color4, 0), linewidth = 2, title = "EMA 34")
+plot(ema5, color=color.new(color5, 0), linewidth = 2, title = "EMA 55")
+plot(ema6, color=color.new(color6, 0), linewidth = 2, title = "EMA 100")
+plot(ema7, color=color.new(color7, 0), linewidth = 2, title = "EMA 200")
+plot(ema8, color=color.new(color8, 0), linewidth = 2, title = "EMA 377")
+plot(ema9, color=color.new(color9, 0), linewidth = 2, title = "EMA 500")
